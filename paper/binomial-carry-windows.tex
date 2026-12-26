@@ -1,0 +1,403 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=27mm,top=26mm,bottom=28mm,headheight=15pt]{geometry}
+\usepackage{amsmath,amssymb,amsthm,booktabs,xcolor,fancyhdr}
+\usepackage[colorlinks=true,linkcolor=teal,citecolor=teal,urlcolor=teal]{hyperref}
+\hypersetup{pdftitle={Two-sided bounds and exceptional rows in Erdos problem 684},pdfauthor={Iulian Robert Andrei}}
+\definecolor{ink}{HTML}{123547}
+\definecolor{accent}{HTML}{096960}
+\definecolor{teal}{HTML}{096960}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\color{ink}\textsc{Binomial coefficients and short intervals}}
+\fancyhead[R]{\small\color{ink}Iulian Robert Andrei}
+\fancyfoot[C]{\small\thepage}
+\renewcommand{\headrulewidth}{0.3pt}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\N}{\mathbb N}
+\newcommand{\spn}{\mathrm{span}}
+\newcommand{\bit}{\ell}
+\newcommand{\file}[1]{\texttt{\detokenize{#1}}}
+\newcommand{\code}[1]{\texttt{\detokenize{#1}}}
+\newcommand{\sep}{\enspace$\cdot$\enspace}
+\newcommand{\Sref}[1]{\S\ref{#1}}
+\setlength{\parskip}{3pt plus 0.9pt minus 0.8pt}
+\setlength{\parindent}{1.15em}
+\setlength{\emergencystretch}{1.6em}
+\renewcommand{\arraystretch}{1.12}
+\allowdisplaybreaks
+\raggedbottom
+\DeclareMathOperator{\rad}{rad}
+\begin{document}
+\thispagestyle{plain}
+\noindent{\small\sffamily\color{accent}\textbf{NUMBER THEORY}\hfill 26 December 2026}\par
+\vspace{2pt}\hrule height .6pt
+\vspace{12pt}
+{\raggedright\LARGE\bfseries\color{ink}Two-sided bounds and exceptional rows\\in Erd\H{o}s problem 684\par}
+\vspace{10pt}
+\noindent{\large Iulian Robert Andrei}\par
+\noindent{\small Independent researcher, Bucharest, Romania\\
+\href{mailto:andreiiulianrobert@gmail.com}{andreiiulianrobert@gmail.com}\sep
+\href{https://github.com/IulianRobert94}{github.com/IulianRobert94}}\par
+\vspace{12pt}
+
+\newcommand{\LL}{\mathcal L}
+\newcommand{\Th}{\vartheta}
+\newcommand{\pp}{\mathcal P}
+\newcommand{\br}[2]{[#1]_{#2}}
+\newcommand{\dist}[1]{\left\|#1\right\|}
+\noindent\textbf{Abstract.}
+Let $f(n)$ be the first column $k$ in which the part of $\binom nk$ supported on primes at most $k$ exceeds $n^2$. We raise the lower bound for the limit superior of $f(n)\log_3n/(\log n\log_2n)$ from $1/2$ to $1$, and reduce the constant in the uniform upper bound $f(n)\ll(\log n)^2$ from $6.20219$ to $3.695$. Both assertions have Lean proofs. The construction uses two base-$p$ digits. The upper bound counts the last few columns before multiples of primes in the final quarter of a test interval. We also obtain a sharp length for runs of exceptional rows and a separation estimate for distinct runs.
+
+\section{The threshold}
+All logarithms are natural. Write $\log_2 x=\log\log x$ and $\log_3 x=\log\log\log x$. For $0\le k\le n$ define
+\[
+ U_z(n,k)=\prod_{p\le z}p^{v_p\binom nk},\quad
+ u(n,k)=U_k(n,k),\quad
+ f(n)=\min\{0\le k\le n:u(n,k)>n^2\}.
+\]
+Products and sums indexed by $p$ run over primes. This is the function $A(n)$ of Erd\H{o}s~\cite[pp.~76--77]{E}, in the notation of Problem~684~\cite{Bloom}. The minimum exists for $n\ge20000$. Indeed, among $n,n-1,\ldots,n-5$ the three even numbers have halves $m,m-1,m-2$ with $m=\lfloor n/2\rfloor$. Their product divides $720\binom{n}{n-6}$, has all prime factors at most $n-6$ and is at least $(n/3)^3>720n^2$.
+
+Put $L=\log n$, $x=\log_2 n$, $t=\log_3 n$, and
+\[
+ B(n)=L/t,\qquad g(n)=Lx/t.
+\]
+
+\begin{theorem}\label{both}
+One has
+\[
+ \limsup_{n\to\infty}\frac{f(n)}{g(n)}\ge1,\qquad
+ f(n)<\frac{739}{200}(\log n)^2\quad\text{for all sufficiently large }n.
+\]
+\end{theorem}
+The lower comparison is Bae's constant $1/2$~\cite[Theorem 1.2]{B}. The upper comparison is the coefficient $24/(\pi^2-6)$ of Alexeev, Putterman, Sawhney, Sellke and Valiant~\cite[Theorem 2.1]{A}. The order of the largest values remains open.
+
+\section{How the bounds fit together}
+Let $q(n,y)$ be the least prime missing from the product of $n+1$ through $n+\lfloor y\rfloor$. In Problem~457 Bae~\cite{Q} obtained the coefficient $1$ on the scale $g(n)$ for $q(n,L)$. Here the very same rows that give the lower bound in Theorem~\ref{both} cover the small primes in a shorter interval. They even cover powers of primes.
+
+\begin{theorem}\label{joint}
+For each $0<c<1$ there are arbitrarily large $n$ and integers $K>c\,g(n)$ with
+\[
+ K<\min\{f(n),q(n,4L/t^2)\}.
+\]
+In fact, for every $\epsilon>0$ and all sufficiently large integers $K$ one can find $n\ge K$ such that
+\begin{align}
+ \frac K{\log K}\le\log n&\le(1+\epsilon)\frac{K\log_2 K}{\log K},\label{place}\\
+ U_K(n,k)&\le n^\epsilon \qquad(0\le k\le K).\label{window}
+\end{align}
+\end{theorem}
+
+The control in \eqref{window} allows the cutoff to stay at $K$ in every column. For the upper bound we must instead respect the moving cutoff $k$. The first carry at $p$ counts only in columns $k\ge p$. This distinction is the reason for the missing first interval in the calculation of the upper constant.
+
+For perspective, Li~\cite{Li} gives the normal order $2\log n/(1-\gamma)$, where $\gamma$ is Euler's constant. The following result describes how far above this scale an entire block of rows can lie. For fixed $a>0$, let $R_a(n)$ be the largest integer $0\le r\le n-20000$ for which $f(n-j)>a\,g(n)$ for every $0\le j\le r$. Take $R_a(n)=0$ if the set is empty. Define
+\[
+ F_\rho(n)=\min_{0\le j\le\lfloor \rho B(n)\rfloor} f(n-j).
+\]
+
+\begin{theorem}\label{runs}
+For $0<a<1$ and $\rho\ge2$,
+\[
+ \limsup_{n\to\infty}\frac{R_a(n)}{B(n)}=2,\qquad
+ \limsup_{n\to\infty}\frac{\log(F_\rho(n)/\log n)}{\log_3 n}=\frac2\rho.
+\]
+The bound $2$ from above holds for every $a>0$. Already the first and last rows of a proposed run give the upper restrictions.
+\end{theorem}
+Sections~\ref{construct}--\ref{upper} prove Theorems~\ref{both} and~\ref{joint}. Sections~\ref{length}--\ref{count} give the additional results on exceptional rows, with the scope of the formal verification described at the end.
+
+
+\section{Two digits at each prime}\label{construct}
+For an integer $v$ and a positive integer $m$, write $\br{v}{m}$ for the residue in $[0,m)$. Call a row $n$ covered at $(K,h)$ if
+\begin{equation}\label{cov}
+  \br n{p^e}\ge K\quad\text{or}\quad
+  \br n{p^e}\ge p^e-2h
+  \qquad(p\le K,\ e\ge1).
+\end{equation}
+This condition extends the shifted carry approach of~\cite{B}. The digit rule below makes \eqref{cov} deterministic at all higher powers once two integers receive the same colours. No separate estimate for a set of bad differences is needed.
+
+\begin{lemma}\label{collision}
+Let $h,K,E$ be positive integers, $K\le h^2$ and $E\ge\max(h,K)$. Define
+\[
+ P=\operatorname{lcm}(1,\ldots,2h),\quad Z=2EP^4,\quad
+ C=20(1+\lfloor K/h\rfloor).
+\]
+There exists a covered row $E\le n\le ZC^{\pi(K)}$.
+\end{lemma}
+\begin{proof}
+Colour the integers $v=iZ$, $0\le i\le C^{\pi(K)}$, using one coordinate per prime $p\le K$. For $p\le2h$ the coordinate is constant. Otherwise put
+\[
+ r_v=\br v p,\quad d_v=\br{\lfloor v/p\rfloor}p,\quad s=\lfloor K/p\rfloor+3.
+\]
+Use the triple
+\[
+ \left(\lfloor r_v/h\rfloor,\ \br{d_v}s,\ \lfloor2d_v/p\rfloor\right).
+\]
+There are at most $2(1+p/h)(K/p+3)\le12K/h<C$ triples, since $p>2h$ and $p\le K$. Some $u<v$ have the same colour in every coordinate. Take $n=v-u-h$. The bounds follow from $v-u\ge Z$ and $Z\ge2E$.
+
+For $p\le2h$ let $R$ be its largest power at most $2h$. Then $R^2\ge Rp>2h$, so $R^4>K+2h$. Since $R^4\mid v-u$, for $p^e\le R^4$ the residue is that of $-h$. For $p^e>R^4$ the residue is at least $\br n{R^4}=R^4-h>K$.
+
+For $p>2h$ put $\Delta=d_v-d_u$ and $\eta=h+r_u-r_v$. Then
+\[
+ n\equiv p\Delta-\eta\pmod{p^2},\qquad 1\le\eta<2h,\quad
+ s\mid\Delta,\quad |\Delta|<p/2.
+\]
+Thus $\br np=p-\eta$. If $\Delta=0$, then $\br n{p^2}=p^2-\eta>K$. Otherwise $[\Delta]_p\ge s$, including when $\Delta<0$ since $p-|\Delta|>|\Delta|$. Hence
+$\br n{p^2}\ge ps-\eta>K$. All higher powers inherit this last bound.
+\end{proof}
+
+\begin{lemma}\label{divisor}
+If \eqref{cov} holds and $0\le k\le K\le n$, then
+\begin{equation}\label{major}
+ U_K(n,k)\ \bigm|\ \operatorname{lcm}(1,\ldots,2h)\binom{k+2h}{2h}.
+\end{equation}
+Every prime power at most $K$ divides one of $n+1,\ldots,n+2h$. Also, $n-j$ is covered at $(K-j,b)$ whenever $0\le j\le K$ and $2b\ge 2h+j$.
+\end{lemma}
+\begin{proof}
+The term belonging to $m=p^e$ in Legendre's formula for $v_p\binom nk$ is $1$ exactly when $\br n m<\br k m$. Terms with $m\le2h$ are covered by the least common multiple. For $m>2h$, a contributing term forces $\br k m+2h\ge m$ by \eqref{cov}. This is a carry in the addition of $k$ and $2h$, proving \eqref{major} with multiplicity. For $m\le K$, the first possibility in \eqref{cov} is impossible, so $1\le m-\br n m\le 2h$. Finally $\br{n-j}m\ge\br n m-j$ proves the shift assertion.
+\end{proof}
+
+\subsection{Choice of scales}
+Write $D=K/\log K$ and $v=\log_2 K$. Take $h=\lceil D/v^2\rceil$ and $E=\lceil e^D\rceil$. For large $K$, the hypotheses of Lemma~\ref{collision} hold. We have
+\[
+ \log C\le v+2\log v+\log 40,\quad
+ \log P=O(h),\quad \log Z=O(D).
+\]
+The elementary Chebyshev bound suffices for $P$. The prime number theorem now gives
+\[
+ D\le L\le \log Z+\pi(K)\log C\le(1+o(1))Dv.
+\]
+By Lemma~\ref{divisor} the following estimate is uniform over $k\le K$,
+\[
+ \log U_K(n,k)\le O(h)+2h\log\frac{e(K+2h)}{2h}
+       =O(D/v)=o(L).
+\]
+This proves \eqref{place}--\eqref{window}. In particular $f(n)>K$. We have $x=\log K+O(v)$, $t=v+o(1)$ and $t\le v$ eventually, as $L\le K$. Hence $g(n)\le(1+o(1))K$ and $2h\le4L/t^2$. The assertion for $q$ now follows from the second part of Lemma~\ref{divisor}. This proves Theorem~\ref{joint} and the lower bound in Theorem~\ref{both}.
+
+\section{A last-quarter upper bound}\label{upper}
+Here we use the capacity argument of~\cite{A} on several sets of primes selected by multiplicity. Averages over the whole initial interval weight all complete periods equally. Restricting the columns makes the individual weights less uniform, so we first group primes by the number of usable ends of periods.
+
+Set $N=\lfloor L\rfloor$, $a=739/800$, $T=\lfloor aN^2\rfloor$, $H=10N$. Let $n$ be large enough that $H\le T$ and $4T\le n$. For each prime $p\le 4T$ put
+\[
+ D_p=p-1-\br n p,\qquad
+ M_p=\left\lfloor\frac{4T}p\right\rfloor-
+       \max\left(1,\left\lfloor\frac{3T+H}p\right\rfloor\right),
+\]
+with a negative value of $M_p$ replaced by zero. Consider $3T\le k<4T$. Each integer $m\ge2$ with $3T+H<mp\le4T$ gives the columns
+\[
+ k=mp-j,\qquad 1\le j\le\min(H,D_p).
+\]
+They satisfy $p\le k$ and $\br k p>\br n p$, and for each $p$ all such columns are distinct. If none of the tested columns crosses $n^2$, it follows that, for every fixed $J$,
+\begin{equation}\label{ceiling}
+ 2TL\ \ge\sum_{k=3T}^{4T-1}\log u(n,k)
+ \ \ge\sum_{r=0}^{J-1}\sum_{p\in S_r}\min(H,D_p)\log p,\qquad
+ S_r=\{p\le4T:M_p>r\}.
+\end{equation}
+
+\begin{lemma}\label{cap}
+For a set $S$ of the above primes, write $W(S)=\sum_{p\in S}\log p$. For every integer $0\le w\le H$,
+\[
+ \sum_{p\in S}\min(H,D_p)\log p
+ \ge wW(S)-\frac{w(w+1)}2(N+2).
+\]
+\end{lemma}
+\begin{proof}
+If $D_p<i$, then $p$ divides $\prod_{j=1}^i(n+j)$ because $p\mid n+D_p+1$. Thus the log weight of these primes is at most $i\log(n+H)\le i(N+2)$. Sum the complementary bound for $1\le i\le w$.
+\end{proof}
+
+
+\subsection{Widths of the levels}
+Define
+\[
+ s_r=\frac{1}{r+1}+
+    \sum_{\substack{1\le i\le3\\4r+i\ge2}}
+    \left(\frac4{4r+i}-\frac3{3r+i}\right)
+   \qquad(r=0,1,\ldots).
+\]
+For each fixed $r$ the prime number theorem gives
+\begin{equation}\label{widthestimate}
+ W(S_r)\ \ge\ (s_r-o(1))T.
+\end{equation}
+Indeed, every prime $p\le (T-H)/(r+1)$ belongs to $S_r$ by the floor formula for $M_p$. For each index $i$ in the displayed sum also include the primes in
+\[
+ \left(\frac{3T+H}{3r+i},\frac{4T}{4r+i}\right].
+\]
+The consecutive multipliers $3r+i,\ldots,4r+i$ provide $r+1$ admissible multiples of $p$. Their first multiplier is at least two. The intervals are pairwise disjoint and lie above the initial segment. For example $4/(4r+i+1)\le3/(3r+i)$ for $i=1,2$. This gives \eqref{widthestimate} including the exception $r=0$, $i=1$.
+
+Apply Lemma~\ref{cap} with $S=S_r$ and $w=\lfloor a s_r N\rfloor\le H$. Because $T\sim aN^2$, the $r$-th contribution to \eqref{ceiling} is at least
+$\bigl(a^2s_r^2/2-o(1)\bigr)N^3$. Thus a contradiction follows for any fixed $J$ satisfying
+\begin{equation}\label{certificate}
+ a\sum_{r=0}^{J-1}s_r^2>4.
+\end{equation}
+This criterion applies to every fixed $0<a\le1$. The upper coefficient is $4a$.
+
+\subsection{A rational certificate}
+Here is a short check of \eqref{certificate} for $a=739/800$. For $r\ge1$ put
+$V(r)=1/r-1/(27r^3)$. We claim that
+\begin{equation}\label{tail}
+ s_r^2\ge V(r)-V(r+1).
+\end{equation}
+In $s_r$ the term $1/(r+1)$ cancels $3/(3r+3)$. With
+$D(r)=(4r+1)(4r+2)(4r+3)(3r+1)(3r+2)$, the numerator $D(r)s_r$ is
+$576r^4+1152r^3+852r^2+276r+34$.
+After multiplication by $27r^3(r+1)^3D(r)^2$, the difference in \eqref{tail} has coefficients in increasing order
+\[
+\begin{split}
+ &144,\ 3840,\ 42340,\ 264000,\ 1046560,\ 2774328,\\
+ &4994800,\ 6039120,\ 4697940,\ 2125440,\ 425088.
+\end{split}
+\]
+They are all positive. Since the first four widths are
+\[
+ \frac{11}6,\quad \frac{289}{420},\quad
+ \frac{11213}{27720},\quad \frac{8629}{30030},
+\]
+for $J\ge10^6$ we have
+\[
+ \sum_{r=0}^{J-1}s_r^2
+ \ge\sum_{r=0}^3s_r^2+V(4)-10^{-6}
+ =\frac{351448206984169}{81162081000000}>\frac{3200}{739}.
+\]
+This proves \eqref{certificate} by exact arithmetic. Some $k<4T\le(739/200)L^2$ therefore satisfies $u(n,k)>n^2$, finishing Theorem~\ref{both}.
+
+\section{How many consecutive rows?}\label{length}
+We give the upper and lower bounds for Theorem~\ref{runs} separately. We keep $L,x,t$ fixed at their values at the top row $n$. Throughout this section the rows considered satisfy $n-j\sim n$.
+
+\subsection{An inequality at two endpoints}
+Suppose $f(m)>K$ and $K\le m\le n$. For $G>2$, count disjoint complete periods of length $p$ starting at $p$ in $[1,K]$. Every such period contributes $D_p(m)=p-1-\br m p$ first carries. Since there are at least $K/p-2$ periods, summing over the columns gives
+\begin{equation}\label{endpoint}
+ \sum_{p\le K/G}D_p(m)\frac{\log p}p
+ \le \frac{2L}{1-2/G}.
+\end{equation}
+If both $f(n)$ and $f(n-r)$ exceed $K$, then for $p\ge rG$,
+\[
+ D_p(n-r)+\frac{D_p(n)}{G-1}\ge r.
+\]
+Indeed, when $\br np\ge r$ the first deficit is $D_p(n)+r$. Otherwise $D_p(n)\ge p-r$. Applying \eqref{endpoint} twice, and using Mertens' estimate for $\sum_{p\le z}(\log p)/p$, gives
+\begin{equation}\label{endpoint2}
+ r\left(\log\frac{K}{rG^2}+O(1)\right)
+ \le \frac{2L}{1-2/G}\left(1+\frac1{G-1}\right)
+ \qquad (rG^2<K).
+\end{equation}
+For $G=t$, $K=\lfloor a g(n)\rfloor$ and $r=\lfloor(2+\delta)B(n)\rfloor$ the left side is $(2+\delta+o(1))L$. This proves the claimed upper bound for $R_a(n)$. For $r=\lfloor\rho B(n)\rfloor$ and $K=\lfloor Lx^\sigma\rfloor$ the left side is $(\rho\sigma+o(1))L$ for each fixed $\sigma>0$. Hence $\sigma>2/\rho$ is impossible.
+
+\subsection{Attainment along the constructed rows}
+Take the sequence from Section~\ref{construct}. Along it $K\ge(1-o(1))g(n)$ and $h=o(B(n))$. For $0\le j\le r$ and $0\le k\le M$ with $M+r\le K$, Lemma~\ref{divisor} applies at row $n-j$ with $b=\lceil(2h+r)/2\rceil$. Uniformly,
+\begin{equation}\label{shiftlog}
+ \log u(n-j,k)\le O(b)+2b\log\frac{e(M+2b)}{2b}.
+\end{equation}
+For $0<a<1$, take $M=\lfloor a g(n)\rfloor$ and $r=\lfloor(2-\delta)B(n)\rfloor$, $0<\delta<2$. The right side of \eqref{shiftlog} is $(2-\delta+o(1))L$, strictly below $2\log(n-j)$ for large $n$. Thus $R_a(n)\ge r$. For $\rho\ge2$ choose $0<\sigma<2/\rho$, $M=\lfloor Lx^\sigma\rfloor$ and $r=\lfloor\rho B(n)\rfloor$. Here $M+r=o(g(n))$ because $\sigma<1$, and the right side is $(\rho\sigma+o(1))L$. This yields the other lower bound and completes Theorem~\ref{runs}.
+
+The same shifts describe $q$ more simply. Fix $0<a<1$. The longest run starting at $n$ and moving backwards with $q(n-j,\log(n-j))>a g(n)$ at every row has limit superior $1$ after division by $L$. For the lower bound our covered interval of length $2h=o(L)$ fits in every shifted interval for $0\le j\le (1-\delta)L$. For the upper bound take $j=\lfloor(1+\delta)L\rfloor$. A prime in $(3(1+\delta)L,4(1+\delta)L)$ exists for large $n$, lies below $a g(n)$ and cannot divide a member of both disjoint intervals, whose total span is smaller than the prime.
+
+
+\section{Separation and counts}\label{count}
+Write $E_K=\{n\ge20000:f(n)>K\}$. The endpoint comparison also bounds gaps between members of $E_K$ and the number of such members.
+
+\begin{theorem}\label{gap}
+Fix $a,\delta>0$. Put $K=\lfloor a g(X)\rfloor$. For a sufficiently small absolute $c>0$ and all sufficiently large $X$, two members of $E_K$ in $[X,2X]$ cannot differ by an integer $r$ in
+\[
+ (2+\delta) B(X)\le r\le
+ \exp\left(c\,\frac{(\log K)^{3/2}}{\sqrt{\log_2 K}}\right).
+\]
+\end{theorem}
+\begin{proof}
+Use $L=\log(2X)$, $t=\log_3 X$. For the range up to $K/t^4$, apply \eqref{endpoint2} with $G=t$. For a fixed sufficiently large constant $A$, the function $r\mapsto r(\log(K/(rt^2))-A)$ is increasing throughout this range. Its value at the lower endpoint exceeds $(2+\delta/2)L$ for large $X$.
+
+For larger $r$ put $I=(K/4,K/3]$ and let $\dist{z}$ denote distance to the nearest integer. The two deficits differ by $r$ modulo $p$, up to sign. By \eqref{endpoint} with $G=3$ we must have
+\begin{equation}\label{nec}
+ \sum_{p\in I}\dist{r/p}\log p\le12L.
+\end{equation}
+For $K/t^4<r<K/10$ the left side is $\gg r\gg K/t^4$, which dominates $L$.
+
+Now suppose $K/10\le r\le K^{3/2}$. Choose a small fixed $\eta>0$. The condition $\dist{r/p}\le\eta$ restricts $p$ to $O(r/K)$ intervals
+$[r/(j+\eta),r/(j-\eta)]$ with $j\asymp r/K$ positive. Each can be enclosed in an interval of length $C\eta K^2/r$ for an absolute $C$. Its logarithm is $\gg\log K$. The Brun--Titchmarsh bound~\cite{BT} shows that these intervals together contain primes of log weight $O(\eta K)$. Taking $\eta$ small leaves log weight $\gg K$ at distance greater than $\eta$, contradicting \eqref{nec}.
+
+It remains to consider $r\ge K^{3/2}$. Put $s=\lfloor K/16\rfloor$. For $z=r+s$ and $z=r-s$, use Granville and Ramar\'e~\cite[eq.~(5.1)]{GR} at $y=K/3,K/4$. For $\psi$ the centered fractional part with midpoint value at the integers, the bound is
+\[
+ \left|\sum_{p<y}\psi(z/p)\log p\right|
+ \ll_\epsilon\left(y\exp\left(-c_0\frac{(\log y)^3}{(\log z)^2}\right)
+                 + y^{3/2+\epsilon}z^{-1/2}\right)\log^5 z.
+\]
+Use $\epsilon=1/10$ and take $c$ small enough in the statement. The second term is $o(K)$, since $z\gg K^{3/2}$ and $\log z\ll(\log K)^{3/2}$. For the first term the exponent in the exponential is at most $-10\log_2 K$ for large $K$. Changing the endpoint and integer conventions costs $O(\log K+\log z)$. Thus
+\[
+ \sum_{p\in I}\bigl(\{(r+s)/p\}-\{(r-s)/p\}\bigr)\log p=o(K).
+\]
+Yet for $\dist{r/p}\le1/10$ the difference is $2s/p-1\le-1/2$. By \eqref{nec} the other primes have total log weight $O(L)=o(K)$. Since $\sum_{p\in I}\log p\sim K/12$, this is impossible.
+\end{proof}
+
+\begin{theorem}\label{countthm}
+For $K=\lfloor a g(X)\rfloor$ with $0<a<1$,
+\[
+ X^{1-a-o(1)}\le \#(E_K\cap[1,X])\le
+ X\exp\left(-(1-o(1))\frac{\log X}{\log K}\log\frac K{\log X}\right).
+\]
+The upper bound holds for every fixed $a>0$.
+\end{theorem}
+\begin{proof}
+For the lower bound use the parameters of Section~\ref{construct} with this $K$. Colour all $iZ\le X$ with $i\ge0$. Since $\log Z=o(\log X)$ and
+$\pi(K)\log C\le(a+o(1))\log X$, some colour occurs at least $X^{1-a-o(1)}$ times. Subtract the smallest member of that colour and then $h$ from each of the others. All the rows are distinct and in $[E,X]$. The estimate for $U_K$ was uniform in the differences, so all these rows belong to $E_K$.
+
+For the upper bound write $L=\log X$ and again take $I=(K/4,K/3]$. Each $m\in E_K$ below $X$ has $m>K$, and \eqref{endpoint} with $G=3$ shows that at least half the primes in $I$ satisfy
+$D_p(m)\le C_1L$ for a sufficiently large absolute $C_1$. Indeed the number of exceptions is $O(K/(C_1\log K))$.
+Choose $b=\lfloor L/\log K\rfloor$ primes uniformly without replacement from $I$. Since $b=o(\#\{p\in I\})$, each $m$ passes all $b$ tests with probability at least $4^{-b}$. For any fixed choice their product $Q$ is at most $K^b\le X$. By the Chinese remainder theorem the tests allow at most $(C_1L+1)^b$ residues modulo $Q$, each occurring at most $2X/Q$ times. Averaging proves
+\[
+ \#(E_K\cap[1,X])\le 2X(C_2 L/K)^b
+\]
+for an absolute $C_2$. Here $\log(K/L)\to\infty$, giving the stated estimate.
+\end{proof}
+
+\section{Formal verification and scope}
+The repository contains a Lean~4.36 proof using Mathlib~\cite{mathlib}. The definition of $u$ agrees with the Formal Conjectures definition \code{Erdos684.smallPrimePart}. The minimum is defined here by \code{Erdos684.f}, with nonemptiness and the crossing property proved separately. The definition of $q$ is that of \code{Erdos457.q}, with a short local proof of the existence of a missing prime.
+
+\begin{center}\small
+\begin{tabular}{@{}ll@{}}
+\toprule
+Assertion & Declaration in the namespace \code{Windows}\\
+\midrule
+Theorem~\ref{both}, lower bound & \code{coefficient_one}\\
+Theorem~\ref{both}, upper bound & \code{upper_witness}, \code{upper_bound}\\
+Theorem~\ref{joint} & \code{joint_coefficient_one}, \code{every_size}\\
+Finite construction & \code{covered_row}, \code{finite_window}\\
+Finite shifts & \code{Covered.shift}, \code{shifted_divisor}\\
+Last-quarter criterion & \code{upper_from_layers}, \code{width_certificate}\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+Theorem~\ref{runs}, the run statement for $q$ and Theorems~\ref{gap}--\ref{countthm} are written arguments. They are separate from the formal proofs of Theorems~\ref{both} and~\ref{joint}. Theorems~\ref{both} and~\ref{joint} use no external computation or unproved analytic assumption. The stronger pointwise theorem suggested by the order of $g(n)$ would require a further idea. In particular no upper bound of that order for $q(n,\log n)$ is claimed.
+
+\paragraph{Acknowledgements.}
+OpenAI Codex was used as a research, proof development, verification and writing tool. I thank the authors of the works below and the contributors to Lean, Mathlib and Formal Conjectures for making their work publicly accessible.
+
+\begin{thebibliography}{10}\small
+\bibitem{A} B.~Alexeev, M.~Putterman, M.~Sawhney, M.~Sellke and G.~Valiant.
+\href{https://arxiv.org/abs/2603.29961}{Short proofs in combinatorics and number theory}.
+arXiv:2603.29961 (2026), Theorem 2.1.
+\bibitem{B} J.~H.~Bae.
+\href{https://arxiv.org/abs/2604.23784v3}{Unbounded logarithmic limsup in Erd\H{o}s Problem 684 via shifted carry scheduling}.
+arXiv:2604.23784v3 (3 September 2026).
+\bibitem{Q} J.~H.~Bae.
+\href{https://github.com/jbaelaw/erdos457-lean/blob/dbc116badd4d387cc97faa6d612a3844b07250ba/paper/erdos457.tex}{The sharp constant in Erd\H{o}s Problem 457}.
+Manuscript with Lean code (October 2026).
+\bibitem{Bloom} T.~F.~Bloom (ed.).
+\href{https://www.erdosproblems.com/684}{Erd\H{o}s Problem 684} and
+\href{https://www.erdosproblems.com/457}{Problem 457}.
+See also the Google DeepMind Formal Conjectures files
+\href{https://github.com/google-deepmind/formal-conjectures/blob/main/FormalConjectures/ErdosProblems/684.lean}{684} and
+\href{https://github.com/google-deepmind/formal-conjectures/blob/main/FormalConjectures/ErdosProblems/457.lean}{457}.
+\bibitem{E} P.~Erd\H{o}s.
+\href{https://static.renyi.hu/~p_erdos/1979-23.pdf}{Some unconventional problems in number theory}.
+\emph{Acta Math. Acad. Sci. Hungar.} 33 (1979), 71--80.
+\bibitem{GR} A.~Granville and O.~Ramar\'e.
+\href{https://dms.umontreal.ca/~andrew/PDF/ramare.pdf}{Explicit bounds on exponential sums and the scarcity of squarefree binomial coefficients}.
+\emph{Mathematika} 43 (1996), 73--107. Equation (5.1) on p.~18 of the linked text.
+\bibitem{Li} E.~Li.
+\href{https://arxiv.org/abs/2606.08216}{Erd\H{o}s Problem 684 at Density One: Small-prime Parts of Binomial Coefficients and Gaussian Fluctuations}.
+arXiv:2606.08216 (2026), Corollary 1.2.
+\bibitem{mathlib} The Mathlib Community.
+\href{https://github.com/leanprover-community/mathlib4/blob/fc4f59e577feb1a4956671bc04ac18aaaf8cd842/Mathlib/NumberTheory/LSeries/WeakPNT.lean}{The prime number theorem}. Mathlib v4.36.0.
+\bibitem{BT} H.~L.~Montgomery and R.~C.~Vaughan.
+The large sieve. \emph{Mathematika} 20 (1973), 119--134.
+See also \href{https://web.math.princeton.edu/~gyujino/Selbergsieve.pdf}{Selberg sieve notes}, Theorem 2.1.
+\end{thebibliography}
+\end{document}

@@ -1,0 +1,81 @@
+def Erdos684.smallPrimePart : ℕ → ℕ → ℕ :=
+fun n k => ∏ p ∈ k.primesLE, p ^ (n.choose k).factorization p
+def Erdos684.f : ℕ → ℕ :=
+fun n => sInf {k | k ≤ n ∧ n ^ 2 < Erdos684.smallPrimePart n k}
+@[reducible] def Erdos457.q : ℕ → ℝ → ℕ :=
+fun n k => Nat.find ⋯
+def Windows.part : ℕ → ℕ → ℕ → ℕ :=
+fun K n k => ∏ p ∈ K.primesLE, p ^ (n.choose k).factorization p
+def Windows.colourCount : ℕ → ℕ → ℕ :=
+fun K h => 20 * (K / h + 1)
+def Windows.rowCap : ℕ → ℕ → ℕ → ℕ :=
+fun K h E => Windows.colourCount K h ^ K.primeCounting * (2 * E * (2 * h).lcmUpto ^ 4)
+Windows.finite_window {K h E : ℕ} (hh : 0 < h) (hk : K ≤ h ^ 2) (he : h ≤ E) (hkE : K ≤ E) :
+  ∃ n, E ≤ n ∧ n ≤ Windows.rowCap K h E ∧ ∀ k ≤ K, Windows.part K n k ∣ (2 * h).lcmUpto * (k + 2 * h).choose (2 * h)
+Windows.every_size {ε : ℝ} (he : 0 < ε) :
+  ∀ᶠ (K : ℕ) in Filter.atTop,
+    ∃ n,
+      K ≤ n ∧
+        ↑K / Real.log ↑K ≤ Real.log ↑n ∧
+          Real.log ↑n ≤ (1 + ε) * (↑K / Real.log ↑K) * Real.log (Real.log ↑K) ∧ ∀ k ≤ K, ↑(Windows.part K n k) ≤ ↑n ^ ε
+Erdos684.f_spec {n : ℕ} (hn : 20000 ≤ n) : Erdos684.f n ≤ n ∧ n ^ 2 < Erdos684.smallPrimePart n (Erdos684.f n)
+Windows.shifted_divisor {K h n r b k : ℕ} (hc : Windows.Covered K h n) (hn : K ≤ n) (hb : 2 * h + r ≤ 2 * b)
+  (hk : k + r ≤ K) : Windows.part (K - r) (n - r) k ∣ (2 * b).lcmUpto * (k + 2 * b).choose (2 * b)
+Windows.joint_coefficient_one {c : ℝ} (hc : 0 < c) (hc1 : c < 1) :
+  ∃ᶠ (n : ℕ) in Filter.atTop,
+    20000 ≤ n ∧
+      0 < Real.log ↑n ∧
+        0 < Real.log (Real.log ↑n) ∧
+          0 < Real.log (Real.log (Real.log ↑n)) ∧
+            ∃ K < Erdos684.f n,
+              K < Erdos457.q n (4 * Real.log ↑n / Real.log (Real.log (Real.log ↑n)) ^ 2) ∧
+                c < ↑K / Real.log ↑n * (Real.log (Real.log (Real.log ↑n)) / Real.log (Real.log ↑n))
+Windows.coefficient_one {c : ℝ} (hc : 0 < c) (hc1 : c < 1) :
+  ∃ᶠ (n : ℕ) in Filter.atTop,
+    20000 ≤ n ∧ c < ↑(Erdos684.f n) / Real.log ↑n * (Real.log (Real.log (Real.log ↑n)) / Real.log (Real.log ↑n))
+Windows.upper_from_layers {a : ℝ} (ha : 0 < a) (ha1 : a ≤ 1) {J : ℕ}
+  (hJ : 4 < a * ∑ r ∈ Finset.range J, Windows.width r ^ 2) :
+  ∀ᶠ (n : ℕ) in Filter.atTop, ∃ k ≤ n, ↑k < 4 * a * Real.log ↑n ^ 2 ∧ n ^ 2 < Erdos684.smallPrimePart n k
+Windows.upper_witness :
+  ∀ᶠ (n : ℕ) in Filter.atTop, ∃ k ≤ n, ↑k < 739 / 200 * Real.log ↑n ^ 2 ∧ n ^ 2 < Erdos684.smallPrimePart n k
+Windows.upper_bound : ∀ᶠ (n : ℕ) in Filter.atTop, ↑(Erdos684.f n) < 739 / 200 * Real.log ↑n ^ 2
+'Windows.colour_lt' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Windows.colour_eq' depends on axioms: [propext, Quot.sound]
+'Windows.square_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Windows.large_prime' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Windows.covered_row' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Windows.valuation' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Windows.part_dvd' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Windows.finite_window' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Windows.log_cap' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Windows.log_part' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Nat.isEquivalent_primeCounting' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Windows.scales' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Windows.Scales.height' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Windows.Scales.start' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Windows.selected_row' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Windows.every_size' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos684.end_column' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos684.f_spec' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Windows.beyond' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Windows.coefficient_one' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Windows.Covered.interval' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Windows.Covered.q_gt' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Windows.Covered.shift' depends on axioms: [propext, Quot.sound]
+'Windows.shifted_divisor' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Windows.joint_coefficient_one' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Windows.early_mass' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Windows.capacity' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Windows.hit_count' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Windows.hit_factor' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Windows.quarter_budget' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Windows.lowerMass_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Chebyshev.tendsto_theta_div_atTop' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Windows.layer_ratio' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Windows.contribution_limit' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Windows.overflow' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Windows.width_square' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Windows.width_certificate' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Windows.upper_from_layers' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Windows.upper_witness' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Windows.upper_bound' depends on axioms: [propext, Classical.choice, Quot.sound]

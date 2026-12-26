@@ -1,0 +1,14 @@
+Two-sided bounds and exceptional rows in Erdős problem 684
+Copyright 2026 Iulian Robert Andrei
+
+The definition Erdos684.smallPrimePart and its documentation in Windows/Part.lean
+come from FormalConjectures/ErdosProblems/684.lean.
+Copyright 2026 The Formal Conjectures Authors.
+
+The definition Erdos457.q in Windows/Joint.lean comes from
+FormalConjectures/ErdosProblems/457.lean.
+Copyright 2025 The Formal Conjectures Authors.
+
+The source is https://github.com/google-deepmind/formal-conjectures
+and the license is Apache 2.0. The surrounding files, imports, compatibility
+lemma, statements of the strengthened bounds, and proofs are local to this work.
